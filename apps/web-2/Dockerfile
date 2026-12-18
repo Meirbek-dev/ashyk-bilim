@@ -23,7 +23,7 @@ RUN rm -rf node_modules apps/web-2/node_modules \
     && bun install --frozen-lockfile --production --ignore-scripts --filter web-2 --linker hoisted \
     && rm node_modules/web-2
 
-FROM node:26.13.1-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS runtime
+FROM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS runtime
 RUN apk upgrade --no-cache --available && rm -rf /usr/local/lib/node_modules/npm
 # The heap is capped for the 512m container (compose WEB_MEMORY): V8 sized it from the host (2 GiB) and collects
 # lazily, so RSS reached ~480 MiB at 50 rps; capped, it stayed under 300 MiB (docs/DECISIONS.md).

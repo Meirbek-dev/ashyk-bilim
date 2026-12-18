@@ -7,13 +7,15 @@
 #
 # Pull the official images directly: the ECR mirror's anonymous data quota blocks CI.
 
-FROM docker.io/library/rust:1.100.0-alpine@sha256:8d0e82abfdf9a38071e07cabc5afba4ddbe077631a80e4e742a760c38beadc33 AS chef
+FROM docker.io/library/rust:1.100.1-alpine@sha256:68c96a48cf7f805dc474b7f73379b03b79753d9894bf35d2fbdfa5c59b06e8b0 AS chef
 # musl-dev: the static libc and crt objects the C dependencies (ring, aws-lc-sys, zstd-sys, mimalloc) link against.
 RUN apk add --no-cache musl-dev \
     && cargo install cargo-chef --version 0.1.78 --locked
 # The image's own toolchain (the same version): rust-toolchain.toml would also download clippy, rustfmt and
 # llvm-tools into every build.
-ENV RUSTUP_TOOLCHAIN=1.100.0
+ARG CARGO_BUILD_JOBS=4
+ENV CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS}
+ENV RUSTUP_TOOLCHAIN=1.100.1
 WORKDIR /build
 
 FROM chef AS planner
