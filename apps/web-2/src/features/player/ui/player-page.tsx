@@ -39,8 +39,11 @@ export function PlayerPage({ aside }: { aside?: { label: string; content: ReactN
   useHotkey(shortcuts.contents.hotkey, () => {
     // A wide screen shows the contents beside the page: O moves there instead of opening a second copy in a sheet.
     const panel = document.querySelector<HTMLElement>(`nav[aria-label="${m.ui_contents()}"]`)
-    if (panel?.offsetParent)
-      return (panel.querySelector<HTMLElement>('[aria-current="page"]') ?? panel.querySelector('a'))?.focus()
+    if (panel?.offsetParent) {
+      const target = panel.querySelector<HTMLElement>('[aria-current="page"]') ?? panel.querySelector('a')
+      target?.focus()
+      return
+    }
     setContentsOpen(open => !open)
   })
   const found = locate(state, activityId)

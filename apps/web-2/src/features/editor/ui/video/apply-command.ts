@@ -39,28 +39,35 @@ function seek(element: HTMLVideoElement, command: Command, effects: Effects) {
 export function applyCommand(element: HTMLVideoElement, command: Command, effects: Effects) {
   switch (command.kind) {
     case 'toggle':
-      return togglePlay(element)
+      togglePlay(element)
+      break
     case 'seek-by':
     case 'seek-to':
-      return seek(element, command, effects)
+      seek(element, command, effects)
+      break
     case 'volume-by':
       element.muted = false
       setVolume(element, element.volume + command.delta)
-      return effects.flash(volumeFlash(element))
+      effects.flash(volumeFlash(element))
+      break
     case 'mute':
       element.muted = !element.muted
       // Unmuting a video turned all the way down brings the sound back at a hearable level.
       if (!element.muted && element.volume === 0) element.volume = 0.5
       savePreferences(element)
-      return effects.flash(volumeFlash(element))
+      effects.flash(volumeFlash(element))
+      break
     case 'rate':
       element.playbackRate = nextRate(element.playbackRate, command.step)
       savePreferences(element)
-      return effects.flash({ icon: 'rate', text: rateLabel(element.playbackRate) })
+      effects.flash({ icon: 'rate', text: rateLabel(element.playbackRate) })
+      break
     case 'fullscreen':
-      return effects.fullscreen()
+      effects.fullscreen()
+      break
     case 'pip':
-      return effects.pip()
+      effects.pip()
+      break
   }
 }
 

@@ -34,7 +34,10 @@ export function TestFilesBar({ tests, onImport, lead }: TestFilesBarProps) {
   const read = async (file: File) => {
     // A Russian Excel saves a plain «CSV» in Windows-1251: read the bytes as the class-list import does.
     const imported = parseTestsFile(file.name, decodeCsv(await file.arrayBuffer()))
-    if (!imported?.length) return setError(m.code_cases_import_bad())
+    if (!imported?.length) {
+      setError(m.code_cases_import_bad())
+      return
+    }
     setError(null)
     onImport?.(imported)
   }

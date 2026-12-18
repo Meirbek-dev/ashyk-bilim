@@ -37,7 +37,10 @@ export function useFrameEvents(frame: HTMLElement | null, element: HTMLVideoElem
     player.setOnControl(inside && next.matches(':focus-visible'))
   })
   const onPicture = useEffectEvent((event: MouseEvent, touch: boolean) => {
-    if (event.type === 'dblclick') return player.fullscreen.toggle()
+    if (event.type === 'dblclick') {
+      player.fullscreen.toggle()
+      return
+    }
     if (touch) player.active.set(true)
     if (touch && !player.shown) return
     player.toggle()

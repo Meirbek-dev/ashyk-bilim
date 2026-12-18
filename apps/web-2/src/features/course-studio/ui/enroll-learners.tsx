@@ -54,9 +54,15 @@ export function EnrollLearners({ courseId }: { courseId: string }) {
   const readCsv = async (file: File) => {
     const fail = (text: string) =>
       form.setFieldMeta('list', meta => ({ ...meta, errorMap: { ...meta.errorMap, onSubmit: text } }))
-    if (file.size > MAX_ROSTER_FILE_BYTES) return fail(m.studio_roster_csv_too_large())
+    if (file.size > MAX_ROSTER_FILE_BYTES) {
+      fail(m.studio_roster_csv_too_large())
+      return
+    }
     const identifiers = parseRosterCsv(decodeCsv(await file.arrayBuffer()))
-    if (identifiers.length === 0) return fail(m.studio_roster_csv_empty())
+    if (identifiers.length === 0) {
+      fail(m.studio_roster_csv_empty())
+      return
+    }
     form.setFieldValue('list', identifiers.join('\n'))
     form.setFieldMeta('list', meta => ({ ...meta, errorMap: {} }))
   }
