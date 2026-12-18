@@ -2,17 +2,17 @@
 # apps/server/crates/clients/src/gojudge/languages.rs. A language added there is installed here, and
 # `ashyq admin runner-check` runs hello world in every allowed one against this image.
 
-FROM golang:1.27.4-trixie AS native-tools
+FROM golang:1.27.5-trixie AS native-tools
 # Rebuild native tools with the patched Go toolchain and explicit security dependency pins.
 ADD --checksum=sha256:e1c4e775a74f5196e1b94464d12b6b8464e73adc39a824be31d53c27d3ec7249 https://codeload.github.com/criyle/go-judge/tar.gz/refs/tags/v1.14.1 /tmp/go-judge.tgz
 ADD --checksum=sha256:5ccb47dbb3f68cd0da58b71e6f445eee36a50bd3e9f9f330cc23a97b88500119 https://codeload.github.com/microsoft/typescript-go/tar.gz/2bd066d87f5bafd315be9f40889d0a60b9e58e0b /tmp/typescript.tgz
 RUN mkdir /judge /typescript /out && tar xzf /tmp/go-judge.tgz -C /judge --strip-components=1 \
     && tar xzf /tmp/typescript.tgz -C /typescript --strip-components=1
 WORKDIR /judge
-RUN go get golang.org/x/net@v0.63.0 golang.org/x/sys@v0.50.0 golang.org/x/text@v0.44.0 \
+RUN go get golang.org/x/net@v0.65.0 golang.org/x/sys@v0.51.0 golang.org/x/text@v0.45.0 \
     && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/go-judge ./cmd/go-judge
 WORKDIR /typescript
-RUN go get golang.org/x/net@v0.63.0 golang.org/x/text@v0.44.0 \
+RUN go get golang.org/x/net@v0.65.0 golang.org/x/text@v0.45.0 \
     && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/tsc ./cmd/tsgo
 
 FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS fetch
